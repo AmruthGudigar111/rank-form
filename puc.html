@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUC Entrance Rank Details</title>
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--ink:#241a3d;--mute:#605777;--line:#dcd5ea;--accent:#6d28d9;--ok:#0f7a3d;--err:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#16101f;--card:#211833;--ink:#ede8f8;--mute:#a69cc0;--line:#3a2d57;--accent:#a78bfa;--ok:#4cd08a;--err:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px 16px}
+main{max-width:600px;margin:0 auto}
+h1{font-size:1.6rem;margin:0 0 4px}
+p.sub{color:var(--mute);margin:0 0 20px}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+select,input{width:100%;padding:11px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:480px){.row,.row3{grid-template-columns:1fr}}
+.hint{font-size:.85rem;color:var(--mute);font-weight:400}
+#info{margin-top:8px;color:var(--mute);font-size:.9rem;min-height:1.3em}
+button{margin-top:22px;width:100%;padding:13px;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:8px;cursor:pointer}
+@media (prefers-color-scheme:dark){button{color:#16101f}}
+button:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:14px;font-weight:600;min-height:1.4em}
+.ok{color:var(--ok)}.err{color:var(--err)}
+</style></head><body><main>
+<h1>PUC entrance rank details</h1>
+<p class="sub">Select your name, fill in the scores and ranks you have, and click Save. Leave blank anything that does not apply. You can save again to update.</p>
+<form id="f">
+<label for="who">Your name</label>
+<select id="who" required><option value="">Choose your name</option></select>
+<div id="info"></div>
+<div class="row">
+<div><label for="p1">I PU annual score</label><input id="p1" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="p2">II PU annual score</label><input id="p2" type="number" min="0" step="any" inputmode="decimal"></div>
+</div>
+<div class="row3">
+<div><label for="kcet">KCET rank</label><input id="kcet" type="number" min="1" inputmode="numeric"></div>
+<div><label for="jee">JEE rank</label><input id="jee" type="number" min="1" inputmode="numeric"></div>
+<div><label for="neet">NEET rank</label><input id="neet" type="number" min="1" inputmode="numeric"></div>
+</div>
+<label for="other">Other entrance exams <span class="hint">(exam name and rank, e.g. COMEDK 4520)</span></label>
+<input id="other" type="text" maxlength="200">
+<button id="save" type="submit">Save</button>
+<div id="msg" role="status"></div>
+</form></main>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx2RkAG1f2ED-SLDj0yNqvxBv-61M5fPHK6pfPt2rzOoP6XBN4sB8eKaSMC6yd4dpAy/exec";
+// [batch, mentor, roll, name]
+const STUDENTS = [["B2","AKSHAY SHARMA","26179","MANVITH SANTOSH SHETTY"],["B2","AKSHAY SHARMA","26181","NEELKAMAL S KALLIMANI"],["B2","AKSHAY SHARMA","26183","PRADHAN MATTUR"],["B2","AKSHAY SHARMA","26186","PREETHAM U"],["B2","AKSHAY SHARMA","26188","RAKESH M GOWDA"],["B2","AKSHAY SHARMA","26191","SAATHVIK A S"],["B2","AKSHAY SHARMA","26192","SAIPRASAD SHIVAJI LOKHANDE"],["B2","AKSHAY SHARMA","26193","SAMRIDDH RAI"],["B2","AKSHAY SHARMA","26194","SHREYAS"],["B2","AKSHAY SHARMA","26195","SUJAY SATISH SINDAGI"],["B2","AKSHAY SHARMA","26196","SWARIT UMESH PATIL"],["B2","AKSHAY SHARMA","26197","TARUN NAVADGI"],["B2","AKSHAY SHARMA","26198","THARUN.S"],["B2","AKSHAY SHARMA","26199","VAIBHAV RAMESH KUMASAGI"],["B2","AKSHAY SHARMA","26200","YASHVANTH RP"],["C1","AMRUTH","26261","ABHINAV SKANDA MUDDU"],["C1","AMRUTH","26263","ANIKETH B RAIKAR"],["C1","AMRUTH","26264","ANU TEJA PAPPU"],["C1","AMRUTH","26267","CHIRAG R"],["C1","AMRUTH","26268","CHIRANTH KARTHIKEYAN"],["C1","AMRUTH","26270","DHEEMANTH R"],["C1","AMRUTH","26273","DRUHAN D KALESHWAR"],["C1","AMRUTH","26275","GURURAJ BASAVARAJ BADIGER"],["C1","AMRUTH","26276","HITESH TAKSHEEL R"],["C1","AMRUTH","26278","JAIVANTH M"],["C1","AMRUTH","26280","JITHAN R"],["C1","AMRUTH","26281","K ABHISHEK RAYANNA"],["C1","AMRUTH","26282","KARTHIK CHIKKAMATH"],["C1","AMRUTH","26287","NESAR SHANKAR"],["C1","AMRUTH","26291","PAWAN MENASINAKAI"],["B1","CHANDRAKANTH","26102","ANUP RAMAPPA TELI"],["B1","CHANDRAKANTH","26104","AYUSH M"],["B1","CHANDRAKANTH","26105","B H DEEKSHITH GOWDA"],["B1","CHANDRAKANTH","26106","BHARGAV MASAGUPPI"],["B1","CHANDRAKANTH","26111","CHIRAG D P"],["B1","CHANDRAKANTH","26112","CJ DHARVIK"],["B1","CHANDRAKANTH","26113","D MANISH"],["B1","CHANDRAKANTH","26116","GIRISH P MALLARADDIYAR"],["B1","CHANDRAKANTH","26117","JEEVAN P"],["B1","CHANDRAKANTH","26118","KALLESHA R G"],["B1","CHANDRAKANTH","26119","KUSHAL GOWDA N"],["B1","CHANDRAKANTH","26120","LABHITH S GOWDA"],["B1","CHANDRAKANTH","26123","LIKHITH PATEL YR"],["B1","CHANDRAKANTH","26143","SUMUKHA V"],["B1","CHANDRAKANTH","26256","GAGAN P K"],["B1","KIRAN","26140","SUBHASH M S"],["B1","KIRAN","26142","SUHAS KUMAR HJ"],["B1","KIRAN","26144","SUVANTH CHOWDARAY L"],["B1","KIRAN","26145","TEJAS RAGHAVENDRA BIJAPUR"],["B1","KIRAN","26147","VARUN BASAVARAJ HIREMATH"],["C1","KIRAN","26295","RIGVED M.P"],["C1","KIRAN","26297","SAMARTH G KULAKARNI"],["C1","KIRAN","26305","SHREESH JOSHI"],["C1","KIRAN","26308","SHREYAS"],["C1","KIRAN","26310","SRUVAHAST H N"],["C1","KIRAN","26312","TEJAS D"],["B1","PRAJWAL NAYAK","26124","MANJUNATH D"],["B1","PRAJWAL NAYAK","26127","N R GANESH PATEL"],["B1","PRAJWAL NAYAK","26128","NAGACHAITHANYA P B"],["B1","PRAJWAL NAYAK","26129","NAVATEJ M"],["B1","PRAJWAL NAYAK","26130","NIHAR MANJUNATH KULAKARNI"],["B1","PRAJWAL NAYAK","26131","NISHCHAL B S"],["B1","PRAJWAL NAYAK","26133","PRASHANTHAYYA GANGAYYA"],["B1","PRAJWAL NAYAK","26134","PRUTHVIKUMAR MANJUNATH NAVI"],["B1","PRAJWAL NAYAK","26135","PRUTHVIRAJ M SHIVANAGOUDAR"],["B1","PRAJWAL NAYAK","26137","SAMARTH V GOWDRU"],["C1","SRINIVAS N","26311","SUJAN J POOJARY"],["B2","SUMITH","26149","ABHISHEK V HIREMATH"],["B2","SUMITH","26151","ADVIK MUNDLUR"],["B2","SUMITH","26153","ALLEN ANUP SALDANHA"],["B2","SUMITH","26154","AMIT PATIL"],["B2","SUMITH","26155","AMITHKUMAR"],["B2","SUMITH","26156","AMOGH R HEGDE"],["B2","SUMITH","26159","BASAVARAJ RAGHAVENDRA HADIMANI"],["B2","SUMITH","26162","DEEPESH B SHETTY"],["B2","SUMITH","26165","DHRUVA Y GOWDA"],["B2","SUMITH","26167","G JOSHITH PRAJWAL REDDY"],["B2","SUMITH","26169","ISHAN CHANDRA V"],["B2","SUMITH","26172","KARTHIK SHAMBULINGAPPA DEVASUR"],["B2","SUMITH","26173","KSHITIJ K"],["B2","SUMITH","26175","LUCKY PRASAD R M"],["B2","SUMITH","26176","M D CHIRANTH"],["B2","SUMITH","26177","M ROHITH KUMAR"],["B3","SUPRIYA","26250","UTTAM BHAT"]];
+const who = document.getElementById("who"), msg = document.getElementById("msg"), btn = document.getElementById("save"), info = document.getElementById("info");
+const mentors = [...new Set(STUDENTS.map(s => s[1]))];
+mentors.forEach(m => {
+  const g = document.createElement("optgroup"); g.label = "Mentor: " + m;
+  STUDENTS.filter(s => s[1] === m).forEach(s => { const o = document.createElement("option"); o.value = s[2]; o.textContent = s[3] + " (" + s[2] + ")"; g.appendChild(o); });
+  who.appendChild(g);
+});
+who.addEventListener("change", () => { const s = STUDENTS.find(x => x[2] === who.value); info.textContent = s ? "Batch " + s[0] + " · Mentor " + s[1] : ""; });
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const s = STUDENTS.find(x => x[2] === who.value);
+  const data = { sheet: "PUC", batch: s[0], mentor: s[1], roll: s[2], name: s[3], p1: p1.value.trim(), kcet: kcet.value.trim(), jee: jee.value.trim(), neet: neet.value.trim(), p2: p2.value.trim(), other: other.value.trim() };
+  if (!data.p1 && !data.p2 && !data.kcet && !data.jee && !data.neet && !data.other) { show("Enter at least one value before saving.", "err"); return; }
+  btn.disabled = true; show("Saving…", "");
+  try {
+    await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) });
+    show("Saved for " + s[3] + ". You can save again to update.", "ok");
+  } catch (err) { show("Could not save. Check your internet and try again.", "err"); }
+  btn.disabled = false;
+});
+function show(t, c) { msg.textContent = t; msg.className = c; }
+</script></body></html>
