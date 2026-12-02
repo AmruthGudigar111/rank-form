@@ -41,6 +41,17 @@ button:disabled{opacity:.6;cursor:wait}
 <div><label for="jee">JEE rank</label><input id="jee" type="number" min="1" inputmode="numeric"></div>
 <div><label for="neet">NEET rank</label><input id="neet" type="number" min="1" inputmode="numeric"></div>
 </div>
+<div class="row">
+<div><label for="cat">Category</label>
+<select id="cat" required><option value="">Choose category</option>
+<option value="UR / GEN">UR / GEN – General / Unreserved</option>
+<option value="GEN-EWS">GEN-EWS – Economically Weaker Section</option>
+<option value="OBC-NCL">OBC-NCL – Other Backward Classes (Non-Creamy Layer)</option>
+<option value="SC">SC – Scheduled Caste</option>
+<option value="ST">ST – Scheduled Tribe</option></select></div>
+<div><label for="pwbd">PwBD / PwD <span class="hint">(5% horizontal reservation)</span></label>
+<select id="pwbd"><option value="No">No</option><option value="Yes">Yes – Person with Benchmark Disability</option></select></div>
+</div>
 <label for="other">Other entrance exams <span class="hint">(exam name and rank, e.g. COMEDK 4520)</span></label>
 <input id="other" type="text" maxlength="200">
 <button id="save" type="submit">Save</button>
@@ -61,7 +72,7 @@ who.addEventListener("change", () => { const s = STUDENTS.find(x => x[2] === who
 document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
   const s = STUDENTS.find(x => x[2] === who.value);
-  const data = { sheet: "PUC", batch: s[0], mentor: s[1], roll: s[2], name: s[3], p1: p1.value.trim(), kcet: kcet.value.trim(), jee: jee.value.trim(), neet: neet.value.trim(), p2: p2.value.trim(), other: other.value.trim() };
+  const data = { sheet: "PUC", batch: s[0], mentor: s[1], roll: s[2], name: s[3], category: cat.value, pwbd: pwbd.value, p1: p1.value.trim(), kcet: kcet.value.trim(), jee: jee.value.trim(), neet: neet.value.trim(), p2: p2.value.trim(), other: other.value.trim() };
   if (!data.p1 && !data.p2 && !data.kcet && !data.jee && !data.neet && !data.other) { show("Enter at least one value before saving.", "err"); return; }
   btn.disabled = true; show("Saving…", "");
   try {
