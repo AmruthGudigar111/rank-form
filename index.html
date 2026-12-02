@@ -15,8 +15,8 @@ form{background:var(--card);border:1px solid var(--line);border-radius:12px;padd
 label{display:block;font-weight:600;margin:14px 0 6px}
 select,input{width:100%;padding:11px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 select:focus,input:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-@media(max-width:480px){.row{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row,.row2{grid-template-columns:1fr}}
 .hint{font-size:.85rem;color:var(--mute);font-weight:400}
 button{margin-top:22px;width:100%;padding:13px;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:8px;cursor:pointer}
 @media (prefers-color-scheme:dark){button{color:#0f1624}}
@@ -34,6 +34,17 @@ button:disabled{opacity:.6;cursor:wait}
 <div><label for="jee">JEE rank</label><input id="jee" type="number" min="1" inputmode="numeric"></div>
 <div><label for="neet">NEET rank</label><input id="neet" type="number" min="1" inputmode="numeric"></div>
 </div>
+<div class="row2">
+<div><label for="cat">Category</label>
+<select id="cat" required><option value="">Choose category</option>
+<option value="UR / GEN">UR / GEN – General / Unreserved</option>
+<option value="GEN-EWS">GEN-EWS – Economically Weaker Section</option>
+<option value="OBC-NCL">OBC-NCL – Other Backward Classes (Non-Creamy Layer)</option>
+<option value="SC">SC – Scheduled Caste</option>
+<option value="ST">ST – Scheduled Tribe</option></select></div>
+<div><label for="pwbd">PwBD / PwD <span class="hint">(5% horizontal reservation)</span></label>
+<select id="pwbd"><option value="No">No</option><option value="Yes">Yes – Person with Benchmark Disability</option></select></div>
+</div>
 <label for="other">Other entrance exams <span class="hint">(exam name and rank, e.g. COMEDK 4520)</span></label>
 <input id="other" type="text" maxlength="200">
 <button id="save" type="submit">Save</button>
@@ -48,9 +59,8 @@ STUDENTS.forEach(([roll, name]) => { const o = document.createElement("option");
 document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
   const roll = who.value, s = STUDENTS.find(x => x[0] === roll);
-  const data = { roll, name: s[1], acc: "BH", kcet: kcet.value.trim(), jee: jee.value.trim(), neet: neet.value.trim(), other: other.value.trim() };
+  const data = { roll, name: s[1], acc: "BH", category: cat.value, pwbd: pwbd.value, kcet: kcet.value.trim(), jee: jee.value.trim(), neet: neet.value.trim(), other: other.value.trim() };
   if (!data.kcet && !data.jee && !data.neet && !data.other) { show("Enter at least one rank before saving.", "err"); return; }
-  if (SCRIPT_URL.startsWith("PASTE")) { show("Website is not connected to the sheet yet. Add the Web App URL in index.html.", "err"); return; }
   btn.disabled = true; show("Saving…", "");
   try {
     await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) });
