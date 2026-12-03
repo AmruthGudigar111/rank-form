@@ -26,20 +26,20 @@ button:disabled{opacity:.6;cursor:wait}
 #msg{margin-top:14px;font-weight:600;min-height:1.4em}
 .ok{color:var(--ok)}.err{color:var(--err)}
 </style></head><body><main>
-<h1>PUC Entrance TARGET rank details</h1>
+<h1>PUC Entrance TARGET Rank details</h1>
 <p class="sub">Select your name, fill in the scores and ranks you have, and click Save. Leave blank anything that does not apply. You can save again to update.</p>
 <form id="f">
 <label for="who">Your name</label>
 <select id="who" required><option value="">Choose your name</option></select>
 <div id="info"></div>
 <div class="row">
-<div><label for="p1">I PU annual score</label><input id="p1" type="number" min="0" step="any" inputmode="decimal"></div>
-<div><label for="p2">II PU annual score</label><input id="p2" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="p1">I PU annual score</label><input id="p1" type="text" inputmode="decimal" autocomplete="off"></div>
+<div><label for="p2">II PU annual score</label><input id="p2" type="text" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div class="row3">
 <div><label for="kcet">KCET rank</label><input id="kcet" type="number" min="1" inputmode="numeric"></div>
-<div><label for="jee">JEE rank (%)</label><input id="jee" type="number" min="1" inputmode="numeric"></div>
-<div><label for="neet">NEET Score (Out of 720)</label><input id="neet" type="number" min="1" inputmode="numeric"></div>
+<div><label for="jee">JEE percentile</label><input id="jee" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 96.5432"></div>
+<div><label for="neet">NEET Score(Out of 720)</label><input id="neet" type="number" min="1" inputmode="numeric"></div>
 </div>
 <div class="row">
 <div><label for="cat">Category</label>
@@ -73,6 +73,11 @@ document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
   const s = STUDENTS.find(x => x[2] === who.value);
   const data = { sheet: "PUC", batch: s[0], mentor: s[1], roll: s[2], name: s[3], category: cat.value, pwbd: pwbd.value, p1: p1.value.trim(), kcet: kcet.value.trim(), jee: jee.value.trim(), neet: neet.value.trim(), p2: p2.value.trim(), other: other.value.trim() };
+  const fix = v => v.replace(",", ".");
+  data.jee = fix(data.jee);
+  if (data.jee && !(/^\d+(\.\d+)?$/.test(data.jee) && +data.jee <= 100)) { show("JEE percentile must be a number from 0 to 100, e.g. 96.5432.", "err"); return; }
+  data.p1 = fix(data.p1); data.p2 = fix(data.p2);
+  for (const k of ["p1","p2"]) if (data[k] && !/^\d+(\.\d+)?$/.test(data[k])) { show("Scores must be numbers, e.g. 585 or 92.5.", "err"); return; }
   if (!data.p1 && !data.p2 && !data.kcet && !data.jee && !data.neet && !data.other) { show("Enter at least one value before saving.", "err"); return; }
   btn.disabled = true; show("Saving…", "");
   try {
