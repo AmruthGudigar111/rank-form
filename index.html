@@ -31,8 +31,8 @@ button:disabled{opacity:.6;cursor:wait}
 <select id="who" required><option value="">Choose your name</option></select>
 <div class="row">
 <div><label for="kcet">KCET rank</label><input id="kcet" type="number" min="1" inputmode="numeric"></div>
-<div><label for="jee">JEE rank (%)</label><input id="jee" type="number" min="1" inputmode="numeric"></div>
-<div><label for="neet">NEET Score (Out of 720)</label><input id="neet" type="number" min="1" inputmode="numeric"></div>
+<div><label for="jee">JEE percentile</label><input id="jee" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 96.5432"></div>
+<div><label for="neet">NEET Rank(Out of 720)</label><input id="neet" type="number" min="1" inputmode="numeric"></div>
 </div>
 <div class="row2">
 <div><label for="cat">Category</label>
@@ -60,6 +60,9 @@ document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
   const roll = who.value, s = STUDENTS.find(x => x[0] === roll);
   const data = { roll, name: s[1], acc: "BH", category: cat.value, pwbd: pwbd.value, kcet: kcet.value.trim(), jee: jee.value.trim(), neet: neet.value.trim(), other: other.value.trim() };
+  const fix = v => v.replace(",", ".");
+  data.jee = fix(data.jee);
+  if (data.jee && !(/^\d+(\.\d+)?$/.test(data.jee) && +data.jee <= 100)) { show("JEE percentile must be a number from 0 to 100, e.g. 96.5432.", "err"); return; }
   if (!data.kcet && !data.jee && !data.neet && !data.other) { show("Enter at least one rank before saving.", "err"); return; }
   btn.disabled = true; show("Saving…", "");
   try {
